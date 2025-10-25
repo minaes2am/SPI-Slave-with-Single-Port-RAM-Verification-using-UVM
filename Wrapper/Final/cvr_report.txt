@@ -1,0 +1,634 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /\top#DUT /RAM_instance
+=== Design Unit: work.RAM
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /\top#DUT /RAM_instance
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ram.v
+------------------------------------IF Branch------------------------------------
+    16                                     65094     Count coming in to IF
+    16              1                       5883         if (~rst_n) begin
+    22              1                      59211         else     begin                                      
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    23                                     59211     Count coming in to IF
+    23              1                      11299             if (rx_valid) begin
+                                           47912     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    24                                     11299     Count coming in to CASE
+    25              1                       2741                     2'b00 : Wr_Addr <= din[7:0];
+    26              1                       1963                     2'b01 : MEM[Wr_Addr] <= din[7:0];
+    27              1                       5636                     2'b10 : Rd_Addr <= din[7:0];
+    28              1                        959                     2'b11 : dout <= MEM[Rd_Addr];
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         3         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /\top#DUT /RAM_instance --
+
+  File ram.v
+----------------Focused Expression View-----------------
+Line       33 Item    1  ((din[9] && din[8]) && rx_valid)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+      din[9]         Y
+      din[8]         Y
+    rx_valid         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  din[9]_0              -                             
+  Row   2:          1  din[9]_1              (rx_valid && din[8])          
+  Row   3:          1  din[8]_0              din[9]                        
+  Row   4:          1  din[8]_1              (rx_valid && din[9])          
+  Row   5:          1  rx_valid_0            (din[9] && din[8])            
+  Row   6:          1  rx_valid_1            (din[9] && din[8])            
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      10        10         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /\top#DUT /RAM_instance --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ram.v
+    6                                                module RAM (din,clk,rst_n,rx_valid,dout,tx_valid);
+    7                                                input [9:0] din;
+    8                                                input clk, rst_n, rx_valid;
+    9                                                output reg [7:0] dout;
+    10                                               output reg tx_valid;
+    11                                               
+    12                                               reg [7:0] MEM [255:0];
+    13                                               reg [7:0] Rd_Addr, Wr_Addr;
+    14                                               
+    15              1                      65094     always @(posedge clk) begin
+    16                                                   if (~rst_n) begin
+    17              1                       5883             dout <= 0;
+    18              1                       5883             tx_valid <= 0;
+    19              1                       5883             Rd_Addr <= 0;
+    20              1                       5883             Wr_Addr <= 0;
+    21                                                   end
+    22                                                   else     begin                                      
+    23                                                       if (rx_valid) begin
+    24                                                           case (din[9:8])
+    25              1                       2741                     2'b00 : Wr_Addr <= din[7:0];
+    26              1                       1963                     2'b01 : MEM[Wr_Addr] <= din[7:0];
+    27              1                       5636                     2'b10 : Rd_Addr <= din[7:0];
+    28              1                        959                     2'b11 : dout <= MEM[Rd_Addr];
+    29                                                               default : dout <= 0;
+    30                                                           endcase
+    31                                                           
+    32                                                       end
+    33              1                      59211             tx_valid <= (din[9] && din[8] && rx_valid)? 1'b1 : 1'b0;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         76        76         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\top#DUT /RAM_instance --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                      Rd_Addr[7-0]           1           1      100.00 
+                                      Wr_Addr[7-0]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                          din[0-9]           1           1      100.00 
+                                         dout[7-0]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         38 
+Toggled Node Count   =         38 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (76 of 76 bins)
+
+=================================================================================
+=== Instance: /\top#DUT /SLAVE_instance
+=== Design Unit: work.SPI
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        37        37         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /\top#DUT /SLAVE_instance
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File code.v
+------------------------------------IF Branch------------------------------------
+    28                                     42384     Count coming in to IF
+    28              1                       5914         if (~rst_n) begin
+    31              1                      36470         else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    37                                     96775     Count coming in to CASE
+    38              1                      19643             IDLE : begin
+    44              1                      16244             CHK_CMD : begin
+    58              1                      23451             WRITE : begin
+    64              1                      26130             READ_ADD : begin
+    70              1                      11306             READ_DATA : begin
+                                               1     All False Count
+Branch totals: 6 hits of 6 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                     19643     Count coming in to IF
+    39              1                       5781                 if (SS_n)
+    41              1                      13862                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    45                                     16244     Count coming in to IF
+    47              1                      16244                 else begin
+Branch totals: 1 hit of 1 branch = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    48                                     16244     Count coming in to IF
+    48              1                       7727                     if (~MOSI)
+    50              1                       8517                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    51                                      8517     Count coming in to IF
+    51              1                       2908                         if (received_address) 
+    53              1                       5609                         else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    59                                     23451     Count coming in to IF
+    59              1                       2529                 if (SS_n)
+    61              1                      20922                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    65                                     26130     Count coming in to IF
+    65              1                       2327                 if (SS_n)
+    67              1                      23803                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    71                                     11306     Count coming in to IF
+    71              1                        924                 if (SS_n)
+    73              1                      10382                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    80                                    119993     Count coming in to IF
+    80              1                       5930         if (~rst_n) begin 
+    87              1                     114063         else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    88                                    114063     Count coming in to CASE
+    89              1                      10848                 IDLE : begin
+    92              1                      10311                 CHK_CMD : begin
+    95              1                      38946                 WRITE : begin
+    104             1                      35525                 READ_ADD : begin
+    114             1                      18433                 READ_DATA : begin
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    96                                     38946     Count coming in to IF
+    96              1                      33996                     if (counter > 0) begin
+    100             1                       4950                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    105                                    35525     Count coming in to IF
+    105             1                      30981                     if (counter > 0) begin
+    109             1                       4544                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    115                                    18433     Count coming in to IF
+    115             1                        573                     if (tx_valid) begin
+    125             1                      17860                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    117                                      573     Count coming in to IF
+    117             1                        573                         if (counter > 0) begin
+Branch totals: 1 hit of 1 branch = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    126                                    17860     Count coming in to IF
+    126             1                      15420                         if (counter > 0 && rx_valid == 0) begin
+    130             1                       2440                         else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       5         5         0    100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /\top#DUT /SLAVE_instance --
+
+  File code.v
+----------------Focused Condition View-------------------
+Line       96 Item    1  (counter > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       105 Item    1  (counter > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       117 Item    1  (counter > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y              
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       126 Item    1  ((counter > 0) && ~rx_valid)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y
+       rx_valid         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       ~rx_valid                     
+  Row   3:          1  rx_valid_0            (counter > 0)                 
+  Row   4:          1  rx_valid_1            (counter > 0)                 
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       5         5         0   100.00%
+    FSM Transitions                  8         8         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /\top#DUT /SLAVE_instance --
+
+FSM_ID: cs
+    Current State Object : cs
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  38                IDLE                   0
+  44             CHK_CMD                   1
+  64            READ_ADD                   3
+  70           READ_DATA                   4
+  58               WRITE                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE               11416          
+                 CHK_CMD               10848          
+                READ_ADD                7912          
+               READ_DATA                3620          
+                   WRITE                8588          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  42                   0               10848          IDLE -> CHK_CMD               
+  54                   1                4054          CHK_CMD -> READ_ADD           
+  52                   2                1855          CHK_CMD -> READ_DATA          
+  49                   3                4402          CHK_CMD -> WRITE              
+  46                   4                 537          CHK_CMD -> IDLE               
+  66                   5                4053          READ_ADD -> IDLE              
+  72                   6                1855          READ_DATA -> IDLE             
+  60                   7                4402          WRITE -> IDLE                 
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   5         5         0   100.00%
+        FSM Transitions              8         8         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      38        38         0    100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /\top#DUT /SLAVE_instance --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File code.v
+    9                                                module SPI (MOSI,MISO,SS_n,clk,rst_n,rx_data,rx_valid,tx_data,tx_valid);
+    10                                               
+    11                                               localparam IDLE      = 3'b000;
+    12                                               localparam WRITE     = 3'b010;
+    13                                               localparam CHK_CMD   = 3'b001;
+    14                                               localparam READ_ADD  = 3'b011;
+    15                                               localparam READ_DATA = 3'b100;
+    16                                               
+    17                                               input MOSI, clk, rst_n, SS_n, tx_valid;
+    18                                               input [7:0] tx_data;
+    19                                               output reg [9:0] rx_data;
+    20                                               output reg rx_valid, MISO;
+    21                                               
+    22                                               reg [3:0] counter;
+    23                                               reg received_address;
+    24                                               reg [2:0] cs, ns;
+    25                                               
+    26                                               
+    27              1                      42384     always @(posedge clk) begin
+    28                                                   if (~rst_n) begin
+    29              1                       5914             cs <= IDLE;
+    30                                                   end
+    31                                                   else begin
+    32              1                      36470             cs <= ns;
+    33                                                   end
+    34                                               end
+    35                                               
+    36              1                      96775     always @(*) begin
+    37                                                   case (cs)
+    38                                                       IDLE : begin
+    39                                                           if (SS_n)
+    40              1                       5781                     ns = IDLE;
+    41                                                           else
+    42              1                      13862                     ns = CHK_CMD;
+    43                                                       end
+    44                                                       CHK_CMD : begin
+    45                                                           if (SS_n)
+    46                                                               ns = IDLE;
+    47                                                           else begin
+    48                                                               if (~MOSI)
+    49              1                       7727                         ns = WRITE;
+    50                                                               else begin
+    51                                                                   if (received_address) 
+    52              1                       2908                             ns = READ_DATA; 
+    53                                                                   else
+    54              1                       5609                             ns = READ_ADD;
+    55                                                               end
+    56                                                           end
+    57                                                       end
+    58                                                       WRITE : begin
+    59                                                           if (SS_n)
+    60              1                       2529                     ns = IDLE;
+    61                                                           else
+    62              1                      20922                     ns = WRITE;
+    63                                                       end
+    64                                                       READ_ADD : begin
+    65                                                           if (SS_n)
+    66              1                       2327                     ns = IDLE;
+    67                                                           else
+    68              1                      23803                     ns = READ_ADD;
+    69                                                       end
+    70                                                       READ_DATA : begin
+    71                                                           if (SS_n)
+    72              1                        924                     ns = IDLE;
+    73                                                           else
+    74              1                      10382                     ns = READ_DATA;
+    75                                                       end
+    76                                                   endcase
+    77                                               end
+    78                                               
+    79              1                     119993     always @(posedge clk) begin
+    80                                                   if (~rst_n) begin 
+    81              1                       5930             rx_data <= 0;
+    82              1                       5930             rx_valid <= 0;
+    83              1                       5930             received_address <= 0;
+    84              1                       5930             MISO <= 0;
+    85              1                       5930             counter <= 0;
+    86                                                   end
+    87                                                   else begin
+    88                                                       case (cs)
+    89                                                           IDLE : begin
+    90              1                      10848                     rx_valid <= 0;
+    91                                                           end
+    92                                                           CHK_CMD : begin
+    93              1                      10311                     counter <= 10;      
+    94                                                           end
+    95                                                           WRITE : begin
+    96                                                               if (counter > 0) begin
+    97              1                      33996                         rx_data[counter-1] <= MOSI;
+    98              1                      33996                         counter <= counter - 1;
+    99                                                               end
+    100                                                              else begin
+    101             1                       4950                         rx_valid <= 1;
+    102                                                              end
+    103                                                          end
+    104                                                          READ_ADD : begin
+    105                                                              if (counter > 0) begin
+    106             1                      30981                         rx_data[counter-1] <= MOSI;
+    107             1                      30981                         counter <= counter - 1;
+    108                                                              end
+    109                                                              else begin
+    110             1                       4544                         rx_valid <= 1;
+    111             1                       4544                         received_address <= 1;
+    112                                                              end
+    113                                                          end
+    114                                                          READ_DATA : begin
+    115                                                              if (tx_valid) begin
+    116             1                        573                         rx_valid <= 0;
+    117                                                                  if (counter > 0) begin
+    118             1                        573                             MISO <= tx_data[counter-1];
+    119             1                        573                             counter <= counter - 1;
+    120                                                                  end
+    121                                                                  else begin
+    122             1                    ***0***                             received_address <= 0;
+    123                                                                  end
+    124                                                              end
+    125                                                              else begin
+    126                                                                  if (counter > 0 && rx_valid == 0) begin
+    127             1                      15420                             rx_data[counter-1] <= MOSI;
+    128             1                      15420                             counter <= counter - 1;
+    129                                                                  end
+    130                                                                  else begin
+    131             1                       2440                             rx_valid <= 1;
+    132             1                       2440                             counter <= 8;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         72        72         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\top#DUT /SLAVE_instance --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                              MISO           1           1      100.00 
+                                              MOSI           1           1      100.00 
+                                              SS_n           1           1      100.00 
+                                               clk           1           1      100.00 
+                                      counter[3-0]           1           1      100.00 
+                                           cs[2-0]           1           1      100.00 
+                                           ns[2-0]           1           1      100.00 
+                                  received_address           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                      rx_data[9-0]           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                      tx_data[0-7]           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         36 
+Toggled Node Count   =         36 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (72 of 72 bins)
+
+=================================================================================
+=== Instance: /\top#DUT /sva_inst
+=== Design Unit: work.sva_uvm
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/\top#DUT /sva_inst/v5
+                     sva_uvm.sv(18)                     0          1
+
+Directive Coverage:
+    Directives                       1         1         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/\top#DUT /sva_inst/v6                   sva_uvm Verilog  SVA  sva_uvm.sv(19)   524 Covered   
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         10        10         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\top#DUT /sva_inst --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                              MISO           1           1      100.00 
+                                              MOSI           1           1      100.00 
+                                              SS_n           1           1      100.00 
+                                               clk           1           1      100.00 
+                                             rst_n           1           1      100.00 
+
+Total Node Count     =          5 
+Toggled Node Count   =          5 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (10 of 10 bins)
+
+=================================================================================
+=== Instance: /\top#DUT 
+=== Design Unit: work.WRAPPER
+=================================================================================
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         50        50         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\top#DUT  --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                              MISO           1           1      100.00 
+                                              MOSI           1           1      100.00 
+                                              SS_n           1           1      100.00 
+                                               clk           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                  rx_data_din[0-9]           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                 tx_data_dout[0-7]           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         25 
+Toggled Node Count   =         25 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (50 of 50 bins)
+
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/\top#DUT /sva_inst/v6                   sva_uvm Verilog  SVA  sva_uvm.sv(19)   524 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/\top#DUT /sva_inst/v5
+                     sva_uvm.sv(18)                     0          1
+
+Total Coverage By Instance (filtered view): 100.00%
+

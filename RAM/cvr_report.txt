@@ -1,0 +1,215 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /\top#DUT /sva_inst
+=== Design Unit: work.ram_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       7         7         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/\top#DUT /sva_inst/a1
+                     sv_ram.sv(45)                      0          1
+/\top#DUT /sva_inst/a2
+                     sv_ram.sv(46)                      0          1
+/\top#DUT /sva_inst/a3
+                     sv_ram.sv(47)                      0          1
+/\top#DUT /sva_inst/a4
+                     sv_ram.sv(48)                      0          1
+/\top#DUT /sva_inst/a5
+                     sv_ram.sv(49)                      0          1
+/\top#DUT /sva_inst/a6
+                     sv_ram.sv(50)                      0          1
+/\top#DUT /sva_inst/a7
+                     sv_ram.sv(51)                      0          1
+
+Directive Coverage:
+    Directives                       7         7         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/\top#DUT /sva_inst/c1                   ram_sva Verilog  SVA  sv_ram.sv(53)    169 Covered   
+/\top#DUT /sva_inst/c2                   ram_sva Verilog  SVA  sv_ram.sv(54)    863 Covered   
+/\top#DUT /sva_inst/c3                   ram_sva Verilog  SVA  sv_ram.sv(55)    682 Covered   
+/\top#DUT /sva_inst/c4                   ram_sva Verilog  SVA  sv_ram.sv(56)    586 Covered   
+/\top#DUT /sva_inst/c5                   ram_sva Verilog  SVA  sv_ram.sv(57)    201 Covered   
+/\top#DUT /sva_inst/c6                   ram_sva Verilog  SVA  sv_ram.sv(58)    810 Covered   
+/\top#DUT /sva_inst/c7                   ram_sva Verilog  SVA  sv_ram.sv(59)    416 Covered   
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         44        44         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\top#DUT /sva_inst --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                               clk           1           1      100.00 
+                                          din[0-9]           1           1      100.00 
+                                         dout[0-7]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         22 
+Toggled Node Count   =         22 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (44 of 44 bins)
+
+=================================================================================
+=== Instance: /\top#DUT 
+=== Design Unit: work.RAM
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /\top#DUT 
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File code.v
+------------------------------------IF Branch------------------------------------
+    16                                      3004     Count coming in to IF
+    16              1                        170         if (~rst_n) begin
+    22              1                       2834         else     begin                                      
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    23                                      2834     Count coming in to IF
+    23              1                       2709             if (rx_valid) begin
+                                             125     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    24                                      2709     Count coming in to CASE
+    25              1                        920                     2'b00 : begin
+    29              1                        728                     2'b01 : begin
+    33              1                        609                     2'b10 : begin
+    37              1                        452                     2'b11 : begin
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      13        13         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /\top#DUT  --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File code.v
+    6                                                module RAM (din,clk,rst_n,rx_valid,dout,tx_valid);
+    7                                                input [9:0] din;
+    8                                                input clk, rst_n, rx_valid;
+    9                                                output reg [7:0] dout;
+    10                                               output reg tx_valid;
+    11                                               
+    12                                               reg [7:0] MEM [255:0];
+    13                                               reg [7:0] Rd_Addr, Wr_Addr;
+    14                                               
+    15              1                       3004     always @(posedge clk) begin
+    16                                                   if (~rst_n) begin
+    17              1                        170             dout <= 0;
+    18              1                        170             tx_valid <= 0;
+    19              1                        170             Rd_Addr <= 0;
+    20              1                        170             Wr_Addr <= 0;
+    21                                                   end
+    22                                                   else     begin                                      
+    23                                                       if (rx_valid) begin
+    24                                                           case (din[9:8])
+    25                                                               2'b00 : begin
+    26              1                        920                     Wr_Addr <= din[7:0];
+    27              1                        920                     tx_valid <= 0;
+    28                                                               end
+    29                                                               2'b01 : begin
+    30              1                        728                     MEM[Wr_Addr] <= din[7:0];
+    31              1                        728                     tx_valid <= 0;
+    32                                                               end
+    33                                                               2'b10 : begin
+    34              1                        609                     Rd_Addr <= din[7:0];
+    35              1                        609                     tx_valid <= 0;
+    36                                                               end
+    37                                                               2'b11 : begin
+    38              1                        452                     dout <= MEM[Rd_Addr];
+    39              1                        452                     tx_valid <= 1;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         76        76         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\top#DUT  --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                      Rd_Addr[7-0]           1           1      100.00 
+                                      Wr_Addr[7-0]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                          din[0-9]           1           1      100.00 
+                                         dout[7-0]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         38 
+Toggled Node Count   =         38 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (76 of 76 bins)
+
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/\top#DUT /sva_inst/c1                   ram_sva Verilog  SVA  sv_ram.sv(53)    169 Covered   
+/\top#DUT /sva_inst/c2                   ram_sva Verilog  SVA  sv_ram.sv(54)    863 Covered   
+/\top#DUT /sva_inst/c3                   ram_sva Verilog  SVA  sv_ram.sv(55)    682 Covered   
+/\top#DUT /sva_inst/c4                   ram_sva Verilog  SVA  sv_ram.sv(56)    586 Covered   
+/\top#DUT /sva_inst/c5                   ram_sva Verilog  SVA  sv_ram.sv(57)    201 Covered   
+/\top#DUT /sva_inst/c6                   ram_sva Verilog  SVA  sv_ram.sv(58)    810 Covered   
+/\top#DUT /sva_inst/c7                   ram_sva Verilog  SVA  sv_ram.sv(59)    416 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 7
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/\top#DUT /sva_inst/a1
+                     sv_ram.sv(45)                      0          1
+/\top#DUT /sva_inst/a2
+                     sv_ram.sv(46)                      0          1
+/\top#DUT /sva_inst/a3
+                     sv_ram.sv(47)                      0          1
+/\top#DUT /sva_inst/a4
+                     sv_ram.sv(48)                      0          1
+/\top#DUT /sva_inst/a5
+                     sv_ram.sv(49)                      0          1
+/\top#DUT /sva_inst/a6
+                     sv_ram.sv(50)                      0          1
+/\top#DUT /sva_inst/a7
+                     sv_ram.sv(51)                      0          1
+
+Total Coverage By Instance (filtered view): 100.00%
+
